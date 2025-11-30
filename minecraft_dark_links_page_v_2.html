@@ -1,0 +1,102 @@
+<!-- Nova versão com as mesmas informações — pronta para edição -->
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Painel — Davi (v2)</title>
+  <style>
+    :root{
+      --bg-deep:#050714;
+      --blue:#0b1b3a;
+      --violet:#5b2bd6;
+      --card-border: rgba(120,80,255,0.18);
+    }
+
+    :root.intense{
+      --bg-deep:#020316;
+      --blue:#08143a;
+      --violet:#7b48ff;
+      --card-border: rgba(130,100,255,0.28);
+    }
+
+    *{box-sizing:border-box}
+    html,body{margin:0;height:100%;font-family:Inter,system-ui;color:#e9efff}
+
+    body{
+      background: var(--bg-deep);
+      display:flex;align-items:center;justify-content:center;padding:36px;
+    }
+
+    .panel{z-index:2;max-width:960px;width:100%;display:grid;grid-template-columns:1fr 340px;gap:26px}
+
+    .welcome{padding:26px;border-radius:14px;background:rgba(255,255,255,0.03);backdrop-filter:blur(6px);border:1px solid var(--card-border)}
+    .welcome h1{margin:0;font-size:1.6rem}
+
+    .links-wrap{display:flex;flex-direction:column;gap:12px;margin-top:18px}
+    .link-card{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:10px;background:rgba(255,255,255,0.02);text-decoration:none;color:inherit;border:1px solid transparent;transition:.25s}
+    .link-card:hover{transform:translateY(-6px);box-shadow:0 14px 30px rgba(11,27,58,0.45);border-color:var(--card-border)}
+
+    .icon{width:44px;height:44px;display:grid;place-items:center;border-radius:8px;background:rgba(255,255,255,0.04)}
+
+    .side{padding:18px;border-radius:12px;background:rgba(20,12,50,0.45);border:1px solid var(--card-border)}
+    .btn{padding:10px 14px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.1);cursor:pointer;color:inherit}
+  </style>
+</head>
+<body>
+  <main class="panel">
+    <section class="welcome">
+      <h1>👋 Bem vindo novamente, Davi! Qual a boa de hoje? 😎</h1>
+
+      <div class="links-wrap">
+        <a class="link-card" href="https://www.instagram.com" target="_blank">
+          <div class="icon">📸</div>
+          Instagram
+        </a>
+
+        <a class="link-card" href="https://web.whatsapp.com" target="_blank">
+          <div class="icon">💬</div>
+          WhatsApp Web
+        </a>
+
+        <a class="link-card" href="https://classroom.google.com" target="_blank">
+          <div class="icon">📚</div>
+          Classroom
+        </a>
+
+        <a class="link-card" href="https://drive.google.com" target="_blank">
+          <div class="icon">☁️</div>
+          Google Drive
+        </a>
+
+        <a class="link-card" href="https://www.plurall.net" target="_blank">
+          <div class="icon">🎒</div>
+          Plurall
+        </a>
+      </div>
+    </section>
+
+    <aside class="side">
+      <h3>Alterar brilho</h3>
+      <button class="btn" id="toggle-bright">🌓 Alternar Brilho</button>
+    </aside>
+  </main>
+
+  <script>
+    const root = document.documentElement;
+    const btn = document.getElementById('toggle-bright');
+    let intense = false;
+
+    btn.addEventListener('click', ()=>{
+      intense = !intense;
+      if(intense){
+        root.classList.add('intense');
+        btn.textContent = '⚡ Modo Intenso';
+      } else {
+        root.classList.remove('intense');
+        btn.textContent = '🌓 Alternar Brilho';
+      }
+    });
+  </script>
+</body>
+</html>
